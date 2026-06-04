@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Luxury fashion ecommerce platform">
+  <title>LUXE</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Swiper CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <style>
+    /* Custom styles not covered by Tailwind */
+    body { background: #FAF8F5; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+    .luxury-title { font-family: 'Cormorant Garamond', serif; letter-spacing: -0.02em; line-height: 1.1; }
+    .luxury-btn { border: 1px solid #111; padding: 12px 24px; transition: all 0.3s ease; display: inline-block; text-align: center; cursor: pointer; background: transparent; }
+    .luxury-btn:hover { background: #111; color: white; transform: translateY(-2px); }
+    @media (min-width: 640px) { .luxury-btn { padding: 14px 32px; } }
+    .container-custom { width: 100%; padding-left: 1rem; padding-right: 1rem; margin-left: auto; margin-right: auto; }
+    @media (min-width: 640px) { .container-custom { padding-left: 1.5rem; padding-right: 1.5rem; } }
+    @media (min-width: 1024px) { .container-custom { padding-left: 2rem; padding-right: 2rem; max-width: 1440px; } }
+    section { padding-top: 64px; padding-bottom: 64px; }
+    @media (min-width: 768px) { section { padding-top: 80px; padding-bottom: 80px; } }
+    /* animations */
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .hover-scale { transition: transform 0.4s ease; }
+    .hover-scale:hover { transform: scale(1.05); }
+    /* touch targets */
+    button, a, .touch-target { min-height: 44px; min-width: 44px; }
+    /* hide scrollbar for lookbook */
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    /* sticky navbar blur */
+    .navbar-blur { background: rgba(250, 248, 245, 0.9); backdrop-filter: blur(12px); box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+  </style>
+</head>
+<body class="bg-bgPrimary text-textPrimary">
+
+<!-- ==================== NAVBAR ==================== -->
+<header id="navbar" class="sticky top-0 z-50 transition-all duration-300 bg-bgPrimary">
+  <div class="container-custom py-4 md:py-0 flex flex-wrap items-center justify-between gap-4 min-h-[72px] md:h-20">
+    <a href="#" onclick="navigateTo('home'); return false;" class="luxury-title text-2xl md:text-3xl tracking-tight">LUXE</a>
+    <nav class="flex flex-wrap gap-4 md:gap-8 text-sm md:text-base">
+      <a href="#" onclick="navigateTo('home'); return false;">Home</a>
+      <a href="#" onclick="navigateTo('shop'); return false;">Shop</a>
+      <a href="#" onclick="navigateTo('about'); return false;">About</a>
+      <a href="#" onclick="navigateTo('contact'); return false;">Contact</a>
+      <a href="#" onclick="navigateTo('cart'); return false;" class="relative">
+        Cart
+        <span id="cartCount" class="absolute -top-2 -right-4 bg-black text-white text-xs w-5 h-5 flex items-center justify-center rounded-full hidden">0</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== HOME PAGE ==================== -->
+  <div id="homePage">
+    <!-- Hero Section -->
+    <section class="relative h-screen overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=1600&q=85" alt="Hero" class="absolute inset-0 w-full h-full object-cover animate-scale-in">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-black/20 to-transparent"></div>
+      <div class="absolute bottom-10 md:bottom-20 left-4 md:left-10 right-4 md:right-auto text-white max-w-xl">
+        <h1 class="text-5xl sm:text-7xl luxury-title mb-4 md:mb-6">Modern Luxury.</h1>
+        <p class="text-base sm:text-lg mb-6 md:mb-8 text-white/90">Designed for the quietly confident.</p>
+        <div class="flex flex-wrap gap-3 md:gap-4">
+          <button class="border px-6 py-2 md:px-8 md:py-3 text-sm md:text-base hover:bg-white hover:text-black transition">Shop Men</button>
+          <button class="border px-6 py-2 md:px-8 md:py-3 text-sm md:text-base hover:bg-white hover:text-black transition">Shop Women</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Grid -->
+    <section>
+      <div class="container-custom grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        <div class="relative overflow-hidden group cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900" alt="Men" class="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/50 transition"><h3 class="text-white text-xl md:text-2xl luxury-title">Men</h3></div>
+        </div>
+        <div class="relative overflow-hidden group cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900" alt="Women" class="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/50 transition"><h3 class="text-white text-xl md:text-2xl luxury-title">Women</h3></div>
+        </div>
+        <div class="relative overflow-hidden group cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=900" alt="Accessories" class="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/50 transition"><h3 class="text-white text-xl md:text-2xl luxury-title">Accessories</h3></div>
+        </div>
+        <div class="relative overflow-hidden group cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900" alt="New Arrivals" class="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-110">
+          <div class="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/50 transition"><h3 class="text-white text-xl md:text-2xl luxury-title">New Arrivals</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Campaign -->
+    <section>
+      <div class="container-custom grid lg:grid-cols-[65%_35%] gap-8 md:gap-12 items-center">
+        <img src="https://images.unsplash.com/photo-1495385794356-15371f348c31?w=1400" alt="Editorial" class="w-full h-auto md:h-[700px] object-cover">
+        <div class="text-center lg:text-left px-4 lg:px-0">
+          <h2 class="luxury-title text-4xl md:text-6xl mb-4 md:mb-6">Crafted Simplicity</h2>
+          <p class="text-base md:text-lg text-textMuted mb-6 md:mb-8">Every piece balances precision tailoring, premium materials and timeless aesthetics.</p>
+          <button class="luxury-btn">Explore Collection</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Collection -->
+    <section>
+      <div class="container-custom">
+        <h2 class="luxury-title text-4xl md:text-6xl mb-8 md:mb-12">Featured Collection</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800" alt="" class="col-span-2 row-span-2 h-full object-cover">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=800" alt="" class="w-full h-full object-cover aspect-square md:aspect-auto">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800" alt="" class="w-full h-full object-cover aspect-square md:aspect-auto">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800" alt="" class="w-full h-full object-cover aspect-square md:aspect-auto">
+        </div>
+      </div>
+    </section>
+
+    <!-- Best Seller Slider -->
+    <section>
+      <div class="container-custom">
+        <h2 class="luxury-title text-4xl md:text-6xl mb-8 md:mb-12">Best Sellers</h2>
+        <div class="swiper bestSellerSwiper">
+          <div class="swiper-wrapper" id="bestSellerWrapper"></div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lookbook Strip -->
+    <section class="overflow-x-auto">
+      <div class="flex gap-4 min-w-max px-4 md:px-8">
+        <div class="relative w-[280px] sm:w-[500px] md:w-[700px] lg:min-w-[900px]"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=1500" alt="" class="aspect-[21/9] object-cover w-full"><span class="absolute bottom-4 left-4 md:bottom-8 md:left-8 text-white text-sm md:text-xl">Editorial Look 1</span></div>
+        <div class="relative w-[280px] sm:w-[500px] md:w-[700px] lg:min-w-[900px]"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1500" alt="" class="aspect-[21/9] object-cover w-full"><span class="absolute bottom-4 left-4 md:bottom-8 md:left-8 text-white text-sm md:text-xl">Editorial Look 2</span></div>
+        <div class="relative w-[280px] sm:w-[500px] md:w-[700px] lg:min-w-[900px]"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1500" alt="" class="aspect-[21/9] object-cover w-full"><span class="absolute bottom-4 left-4 md:bottom-8 md:left-8 text-white text-sm md:text-xl">Editorial Look 3</span></div>
+      </div>
+    </section>
+
+    <!-- Brand Story -->
+    <section>
+      <div class="container-custom grid lg:grid-cols-2 gap-12 md:gap-20">
+        <div class="lg:sticky lg:top-20 h-fit"><img src="https://images.unsplash.com/photo-1495385794356-15371f348c31?w=1200" alt="Brand Story" class="w-full h-auto lg:h-[700px] object-cover"></div>
+        <div class="space-y-12 md:space-y-16">
+          <div><h3 class="luxury-title text-3xl md:text-5xl mb-2 md:mb-4">2018</h3><p>Brand Founded.</p></div>
+          <div><h3 class="luxury-title text-3xl md:text-5xl mb-2 md:mb-4">2020</h3><p>Expanded Across India.</p></div>
+          <div><h3 class="luxury-title text-3xl md:text-5xl mb-2 md:mb-4">2022</h3><p>International Recognition.</p></div>
+          <div><h3 class="luxury-title text-3xl md:text-5xl mb-2 md:mb-4">2025</h3><p>Luxury Global Collection Launch.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="bg-bgSecondary">
+      <div class="container-custom text-center">
+        <h2 class="luxury-title text-3xl sm:text-4xl md:text-6xl mb-4 md:mb-6 px-2">Curated editions, delivered quietly.</h2>
+        <form class="max-w-xl mx-auto flex flex-col sm:flex-row gap-3 sm:gap-0" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+          <input type="email" placeholder="Enter email" class="flex-1 border p-3 md:p-4 bg-transparent rounded-sm sm:rounded-none">
+          <button type="submit" class="bg-black text-white px-6 md:px-8 py-3 md:py-4 rounded-sm sm:rounded-none">Join</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== SHOP PAGE ==================== -->
+  <div id="shopPage" style="display: none;">
+    <main class="container-custom py-12 md:py-24">
+      <div class="mb-8 md:mb-16"><h1 class="luxury-title text-5xl md:text-7xl">Shop</h1><p class="text-textMuted mt-2 md:mt-4 text-sm md:text-base">Discover our latest luxury collection.</p></div>
+      <div class="flex flex-col lg:flex-row gap-8 lg:gap-12">
+        <aside class="lg:w-[280px] space-y-6 md:space-y-8">
+          <div><h3 class="font-semibold mb-3 md:mb-4">Category</h3><select id="filterCategory" class="border p-2 md:p-3 w-full text-sm md:text-base"><option value="">All Categories</option><option value="Men">Men</option><option value="Women">Women</option></select></div>
+          <div><h3 class="font-semibold mb-3 md:mb-4">Color</h3><select id="filterColor" class="border p-2 md:p-3 w-full text-sm md:text-base"><option value="">All Colors</option><option value="Black">Black</option><option value="White">White</option><option value="Grey">Grey</option><option value="Beige">Beige</option><option value="Navy">Navy</option></select></div>
+          <div><h3 class="font-semibold mb-3 md:mb-4">Price</h3><input type="range" id="filterPrice" min="1000" max="10000" step="500" value="10000" class="w-full"><p class="mt-2 text-sm md:text-base">Max: ₹<span id="priceValue">10000</span></p></div>
+          <button id="clearFilters" class="luxury-btn w-full text-sm md:text-base">Clear Filters</button>
+        </aside>
+        <div class="flex-1">
+          <div class="flex justify-between items-center mb-6 md:mb-8"><p id="productCount" class="text-sm md:text-base">0 Products</p></div>
+          <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 lg:gap-8"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== PRODUCT PAGE (dynamic) ==================== -->
+  <div id="productPage" style="display: none;">
+    <div class="container-custom py-12 md:py-24" id="productDetailContainer"></div>
+  </div>
+
+  <!-- ==================== CART PAGE ==================== -->
+  <div id="cartPage" style="display: none;">
+    <main class="container-custom py-12 md:py-24">
+      <h1 class="luxury-title text-4xl md:text-6xl mb-8 md:mb-16">Shopping Cart</h1>
+      <div id="cartContent"></div>
+    </main>
+  </div>
+
+  <!-- ==================== ABOUT PAGE ==================== -->
+  <div id="aboutPage" style="display: none;">
+    <main class="container-custom py-12 md:py-24">
+      <div class="max-w-5xl"><p class="uppercase tracking-[0.2em] md:tracking-[0.3em] text-xs md:text-sm mb-4 md:mb-6 text-textMuted">Our Story</p><h1 class="luxury-title text-4xl md:text-7xl mb-8 md:mb-12">Designed for timeless living.</h1><p class="text-base md:text-xl text-textMuted leading-relaxed max-w-3xl">We create premium garments that blend modern tailoring, exceptional craftsmanship, and enduring design principles.</p></div>
+      <section class="grid md:grid-cols-3 gap-8 md:gap-12 mt-16 md:mt-24"><div><h3 class="luxury-title text-3xl md:text-4xl mb-3 md:mb-4">Craft</h3><p class="text-textMuted text-sm md:text-base">Precision tailoring and premium fabrics sourced from trusted partners.</p></div><div><h3 class="luxury-title text-3xl md:text-4xl mb-3 md:mb-4">Quality</h3><p class="text-textMuted text-sm md:text-base">Built for longevity through meticulous construction.</p></div><div><h3 class="luxury-title text-3xl md:text-4xl mb-3 md:mb-4">Sustainability</h3><p class="text-textMuted text-sm md:text-base">Responsible sourcing and conscious production methods.</p></div></section>
+    </main>
+  </div>
+
+  <!-- ==================== CONTACT PAGE ==================== -->
+  <div id="contactPage" style="display: none;">
+    <main class="container-custom py-12 md:py-24">
+      <div class="max-w-3xl mx-auto px-4 md:px-0"><h1 class="luxury-title text-5xl md:text-7xl mb-4 md:mb-8">Contact</h1><p class="text-textMuted mb-8 md:mb-12 text-sm md:text-base">We'd love to hear from you.</p><form class="space-y-4 md:space-y-6" onsubmit="event.preventDefault(); alert('Message sent (demo).');"><input type="text" placeholder="Name" class="w-full border p-3 md:p-4 text-sm md:text-base"><input type="email" placeholder="Email" class="w-full border p-3 md:p-4 text-sm md:text-base"><textarea rows="6" placeholder="Message" class="w-full border p-3 md:p-4 text-sm md:text-base"></textarea><button class="luxury-btn w-full md:w-auto" type="submit">Send Message</button></form></div>
+    </main>
+  </div>
+</main>
+
+<footer class="border-t mt-24">
+  <div class="container-custom py-12 md:py-20">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+      <div><h2 class="luxury-title text-3xl md:text-4xl mb-4">LUXE</h2><p class="text-textMuted text-sm md:text-base">Modern luxury fashion for everyday elegance.</p></div>
+      <div><h3 class="font-medium mb-4">Shop</h3><div class="space-y-2"><a href="#" onclick="navigateTo('shop'); return false;" class="block hover:text-accentLuxury transition">Men</a><a href="#" onclick="navigateTo('shop'); return false;" class="block hover:text-accentLuxury transition">Women</a></div></div>
+      <div><h3 class="font-medium mb-4">Company</h3><div class="space-y-2"><a href="#" onclick="navigateTo('about'); return false;" class="block hover:text-accentLuxury transition">About</a><a href="#" onclick="navigateTo('contact'); return false;" class="block hover:text-accentLuxury transition">Contact</a></div></div>
+      <div><h3 class="font-medium mb-4">Newsletter</h3><input placeholder="Email Address" class="border p-3 w-full text-sm"></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // -------------------- PRODUCT DATA (same as original) --------------------
+  const products = [
+    { id: 1, name: "Oversized Linen Shirt", category: "Men", color: "Black", size: ["S","M","L"], price: 3999, image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900" },
+    { id: 2, name: "Tailored Wool Coat", category: "Women", color: "Beige", size: ["M","L"], price: 8999, image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=900" },
+    { id: 3, name: "Minimal Trousers", category: "Men", color: "Grey", size: ["S","M"], price: 4499, image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900" },
+    { id: 4, name: "Premium Knitwear", category: "Women", color: "White", size: ["M","L"], price: 5499, image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900" },
+    { id: 5, name: "Luxury Blazer", category: "Men", color: "Navy", size: ["L"], price: 7499, image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900" },
+    { id: 6, name: "Classic Dress", category: "Women", color: "Black", size: ["S","M"], price: 6999, image: "https://images.unsplash.com/photo-1464863979621-258859e62245?w=900" },
+  ];
+
+  // -------------------- CART STORE (localStorage) --------------------
+  let cart = JSON.parse(localStorage.getItem('luxeCart')) || [];
+  function saveCart() { localStorage.setItem('luxeCart', JSON.stringify(cart)); updateCartUI(); }
+  function updateCartUI() {
+    const count = cart.reduce((s, i) => s + i.quantity, 0);
+    const countSpan = document.getElementById('cartCount');
+    if (count > 0) { countSpan.classList.remove('hidden'); countSpan.innerText = count; } else { countSpan.classList.add('hidden'); }
+    if (document.getElementById('cartPage').style.display !== 'none') renderCartPage();
+  }
+  function addToCart(product, size) {
+    const existing = cart.find(i => i.id === product.id && i.size === size);
+    if (existing) existing.quantity++;
+    else cart.push({ ...product, size, quantity: 1 });
+    saveCart();
+    alert(`${product.name} (${size}) added to cart`);
+  }
+  function updateQuantity(id, size, delta) {
+    const idx = cart.findIndex(i => i.id === id && i.size === size);
+    if (idx !== -1) {
+      let newQty = cart[idx].quantity + delta;
+      if (newQty < 1) cart.splice(idx, 1);
+      else cart[idx].quantity = newQty;
+      saveCart();
+    }
+  }
+  function removeFromCart(id, size) {
+    cart = cart.filter(i => !(i.id === id && i.size === size));
+    saveCart();
+  }
+
+  // -------------------- FILTER STORE (URL query) --------------------
+  let filterCategory = '', filterColor = '', maxPrice = 10000;
+  function applyFilters() {
+    const filtered = products.filter(p => (!filterCategory || p.category === filterCategory) && (!filterColor || p.color === filterColor) && p.price <= maxPrice);
+    renderProductGrid(filtered);
+    document.getElementById('productCount').innerText = filtered.length + ' Products';
+    const url = new URL(window.location);
+    url.searchParams.set('category', filterCategory);
+    url.searchParams.set('color', filterColor);
+    url.searchParams.set('price', maxPrice);
+    window.history.pushState({}, '', url);
+  }
+  function renderProductGrid(filtered) {
+    const grid = document.getElementById('productGrid');
+    if (!grid) return;
+    grid.innerHTML = filtered.map(p => `
+      <div class="group block cursor-pointer" onclick="viewProduct(${p.id})">
+        <div class="overflow-hidden"><img src="${p.image}" alt="${p.name}" class="aspect-[3/4] w-full object-cover transition duration-700 group-hover:scale-105"></div>
+        <div class="mt-3 md:mt-4"><h3 class="font-medium text-sm md:text-base">${p.name}</h3><p class="text-textMuted text-xs md:text-sm mt-1">₹${p.price}</p></div>
+      </div>
+    `).join('');
+  }
+
+  // -------------------- PRODUCT PAGE RENDERING --------------------
+  function viewProduct(id) {
+    const product = products.find(p => p.id === id);
+    if (!product) return;
+    const container = document.getElementById('productDetailContainer');
+    const sizesHtml = product.size.map(s => `<button class="size-btn w-10 h-10 md:w-12 md:h-12 border text-sm md:text-base" data-size="${s}">${s}</button>`).join('');
+    container.innerHTML = `
+      <div class="flex flex-col lg:flex-row gap-8 lg:gap-16">
+        <div class="lg:w-[40%]"><img src="${product.image}" alt="${product.name}" class="w-full object-cover"></div>
+        <div class="lg:w-[60%]">
+          <p class="uppercase text-xs md:text-sm tracking-wider text-textMuted mb-2 md:mb-3">${product.category}</p>
+          <h1 class="luxury-title text-4xl md:text-6xl mb-3 md:mb-5">${product.name}</h1>
+          <p class="text-2xl md:text-3xl mb-6 md:mb-8">₹${product.price}</p>
+          <div class="mb-6 md:mb-10"><h3 class="mb-3 md:mb-4 text-sm md:text-base">Select Size</h3><div class="flex flex-wrap gap-2 md:gap-3" id="productSizes">${sizesHtml}</div></div>
+          <button id="addToCartBtn" class="luxury-btn w-full mb-10 md:mb-12">Add To Cart</button>
+          <div class="border-b py-4"><button class="w-full flex justify-between" onclick="toggleAccordion(this)"><span>Fabric Story</span><span>+</span></button><div class="hidden pb-4 text-textMuted">Crafted from premium luxury fabrics sourced from trusted mills worldwide.</div></div>
+          <div class="border-b py-4"><button class="w-full flex justify-between" onclick="toggleAccordion(this)"><span>Shipping</span><span>+</span></button><div class="hidden pb-4 text-textMuted">Free shipping across India. International delivery within 5–10 business days.</div></div>
+          <div class="border-b py-4"><button class="w-full flex justify-between" onclick="toggleAccordion(this)"><span>Returns</span><span>+</span></button><div class="hidden pb-4 text-textMuted">Easy returns within 14 days of delivery.</div></div>
+        </div>
+      </div>
+    `;
+    let selectedSize = product.size[0];
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.addEventListener('click', () => { selectedSize = btn.dataset.size; document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('bg-black','text-white')); btn.classList.add('bg-black','text-white'); });
+      if(btn.dataset.size === selectedSize) btn.classList.add('bg-black','text-white');
+    });
+    document.getElementById('addToCartBtn').onclick = () => addToCart(product, selectedSize);
+    navigateTo('product');
+  }
+
+  // -------------------- CART PAGE RENDERING --------------------
+  function renderCartPage() {
+    const container = document.getElementById('cartContent');
+    if (!cart.length) {
+      container.innerHTML = '<p class="text-textMuted">Your cart is currently empty.</p>';
+      return;
+    }
+    const subtotal = cart.reduce((s,i) => s + i.price * i.quantity, 0);
+    container.innerHTML = `
+      <div class="flex flex-col lg:flex-row gap-8 lg:gap-16">
+        <div class="flex-1 space-y-6 md:space-y-8">
+          ${cart.map(item => `
+            <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 border-b pb-6 md:pb-8">
+              <img src="${item.image}" alt="${item.name}" class="w-full sm:w-[120px] h-40 object-cover">
+              <div class="flex-1"><h3 class="font-medium text-lg md:text-xl">${item.name}</h3><p class="text-textMuted text-sm md:text-base mt-1">Size: ${item.size}</p><p class="mt-2 text-base md:text-lg">₹${item.price}</p><div class="flex gap-3 mt-4 md:mt-5"><button class="border w-8 h-8 md:w-10 md:h-10" onclick="updateQuantity(${item.id},'${item.size}',-1)">-</button><div class="w-10 flex items-center justify-center">${item.quantity}</div><button class="border w-8 h-8 md:w-10 md:h-10" onclick="updateQuantity(${item.id},'${item.size}',1)">+</button></div><button onclick="removeFromCart(${item.id},'${item.size}')" class="mt-3 md:mt-4 text-xs md:text-sm underline">Remove</button></div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="lg:w-[400px] sticky top-24 border p-6 md:p-8 h-fit"><h2 class="text-xl md:text-2xl mb-6 md:mb-8">Order Summary</h2><div class="flex justify-between mb-3 md:mb-4"><span>Subtotal</span><span>₹${subtotal}</span></div><div class="flex justify-between mb-3 md:mb-4"><span>Shipping</span><span>Free</span></div><hr class="my-4 md:my-6"><div class="flex justify-between text-lg md:text-xl font-medium"><span>Total</span><span>₹${subtotal}</span></div><button class="luxury-btn w-full mt-6 md:mt-8" onclick="alert('Checkout demo');">Proceed To Checkout</button></div>
+      </div>
+    `;
+  }
+
+  // -------------------- PAGE NAVIGATION (hashless, show/hide) --------------------
+  function navigateTo(page, param = null) {
+    document.getElementById('homePage').style.display = 'none';
+    document.getElementById('shopPage').style.display = 'none';
+    document.getElementById('productPage').style.display = 'none';
+    document.getElementById('cartPage').style.display = 'none';
+    document.getElementById('aboutPage').style.display = 'none';
+    document.getElementById('contactPage').style.display = 'none';
+    if (page === 'home') document.getElementById('homePage').style.display = 'block';
+    else if (page === 'shop') { document.getElementById('shopPage').style.display = 'block'; applyFilters(); }
+    else if (page === 'product') document.getElementById('productPage').style.display = 'block';
+    else if (page === 'cart') { document.getElementById('cartPage').style.display = 'block'; renderCartPage(); }
+    else if (page === 'about') document.getElementById('aboutPage').style.display = 'block';
+    else if (page === 'contact') document.getElementById('contactPage').style.display = 'block';
+    window.scrollTo(0,0);
+  }
+
+  // -------------------- SLIDER INIT --------------------
+  function initSwiper() {
+    new Swiper('.bestSellerSwiper', {
+      slidesPerView: 1.2, spaceBetween: 16,
+      breakpoints: { 480: { slidesPerView: 1.5 }, 640: { slidesPerView: 2 }, 768: { slidesPerView: 2.2 }, 1024: { slidesPerView: 3 }, 1280: { slidesPerView: 3.5 } },
+      pagination: { el: '.swiper-pagination', clickable: true },
+    });
+  }
+  function populateBestSellers() {
+    const wrapper = document.getElementById('bestSellerWrapper');
+    if(wrapper) wrapper.innerHTML = products.slice(0,4).map(p => `<div class="swiper-slide"><img src="${p.image}" alt="${p.name}" class="aspect-[3/4] object-cover w-full mb-3 md:mb-4"><h3 class="text-sm md:text-base font-medium">${p.name}</h3><p class="text-textMuted text-sm md:text-base">₹${p.price}</p></div>`).join('');
+  }
+
+  // -------------------- INTERSECTION OBSERVER FOR FADE-UP --------------------
+  function initFadeUp() { const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.1 }); document.querySelectorAll('.fade-up').forEach(el => observer.observe(el)); }
+
+  // -------------------- ACCORDION TOGGLE --------------------
+  window.toggleAccordion = (btn) => { const content = btn.nextElementSibling; content.classList.toggle('hidden'); btn.querySelector('span:last-child').innerText = content.classList.contains('hidden') ? '+' : '-'; };
+
+  // -------------------- EVENT LISTENERS FOR FILTERS --------------------
+  function bindFilterEvents() {
+    const catSelect = document.getElementById('filterCategory');
+    const colorSelect = document.getElementById('filterColor');
+    const priceRange = document.getElementById('filterPrice');
+    const priceSpan = document.getElementById('priceValue');
+    const clearBtn = document.getElementById('clearFilters');
+    if(catSelect) catSelect.addEventListener('change', (e) => { filterCategory = e.target.value; applyFilters(); });
+    if(colorSelect) colorSelect.addEventListener('change', (e) => { filterColor = e.target.value; applyFilters(); });
+    if(priceRange) priceRange.addEventListener('input', (e) => { maxPrice = parseInt(e.target.value); priceSpan.innerText = maxPrice; applyFilters(); });
+    if(clearBtn) clearBtn.addEventListener('click', () => { filterCategory = ''; filterColor = ''; maxPrice = 10000; if(catSelect) catSelect.value = ''; if(colorSelect) colorSelect.value = ''; if(priceRange) priceRange.value = '10000'; if(priceSpan) priceSpan.innerText = '10000'; applyFilters(); });
+  }
+
+  // -------------------- INITIALISE --------------------
+  window.onload = () => {
+    populateBestSellers();
+    initSwiper();
+    initFadeUp();
+    bindFilterEvents();
+    updateCartUI();
+    // read URL params and set filters
+    const params = new URLSearchParams(window.location.search);
+    if(params.get('category')) filterCategory = params.get('category');
+    if(params.get('color')) filterColor = params.get('color');
+    if(params.get('price')) maxPrice = parseInt(params.get('price'));
+    if(document.getElementById('filterCategory')) document.getElementById('filterCategory').value = filterCategory;
+    if(document.getElementById('filterColor')) document.getElementById('filterColor').value = filterColor;
+    if(document.getElementById('filterPrice')) document.getElementById('filterPrice').value = maxPrice;
+    if(document.getElementById('priceValue')) document.getElementById('priceValue').innerText = maxPrice;
+    navigateTo('home');
+  };
+
+  // expose functions globally
+  window.navigateTo = navigateTo;
+  window.viewProduct = viewProduct;
+  window.addToCart = addToCart;
+  window.updateQuantity = updateQuantity;
+  window.removeFromCart = removeFromCart;
+</script>
+</body>
+</html>
